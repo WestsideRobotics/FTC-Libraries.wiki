@@ -128,7 +128,7 @@ Meet with the Blocks programmer(s) to explain the new features.  Consider writin
 
 The first example uses a very basic "homemade" library called OBJ Math Functions.  To get your own copy, click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/ObjMathFunctions.jar).
 
-This library is **not annotated** specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
+This library is **not annotated** specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library does not provide direct "pass-through" methods (Step 3C) to Blocks.
 
 The library contains a class called ```com.google.ftc.software.obj.MoreMath```, with methods ```sum```, ```min```, ```max```, ```average```, and ```hypot```.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
 
@@ -177,7 +177,7 @@ Here is the myBlock that will appear in the Blocks toolbox (menu):
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Integer Math; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/IntegerMath.jar).
+Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Integer Math; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JniMathFunctions.aar).
 
 This library contains a class name ```com.google.ftc.software.jni.IntegerMath```, with public methods ```add```, ```subtract```, ```multiply``` and ```divide```.
 
@@ -251,23 +251,21 @@ Here are some technical details that might apply to very advanced use of the ext
 - External libraries can include .so files for native code
 - External libraries can add new hardware devices with these annotations:
 ```java
-     @AnalogSensorType
-     @DeviceProperties 		
-     @DigitalIoDeviceType
-     @I2cDeviceType 		
-     @MotorType 			
-     @ServoType
-     // com.qualcomm.robotcore.hardware.configuration.annotations
+com.qualcomm.robotcore.hardware.configuration.annotations.AnalogSensorType
+com.qualcomm.robotcore.hardware.configuration.annotations.DeviceProperties
+com.qualcomm.robotcore.hardware.configuration.annotations.DigitalIoDeviceType
+com.qualcomm.robotcore.hardware.configuration.annotations.I2cDeviceType
+com.qualcomm.robotcore.hardware.configuration.annotations.MotorType
+com.qualcomm.robotcore.hardware.configuration.annotations.ServoType
 ```
 
 - External libraries can add new functionality to the Robot Controller with these annotations:
 ```java
-     @OnCreate
-     @OnCreateEventLoop		
-     @OnCreateMenu
-     @OnDestroy
-     @WebHandlerRegistrar
-     // org.firstinspires.ftc.ftccommon.external
+org.firstinspires.ftc.ftccommon.external.OnCreate
+org.firstinspires.ftc.ftccommon.external.OnCreateEventLoop
+org.firstinspires.ftc.ftccommon.external.OnCreateMenu
+org.firstinspires.ftc.ftccommon.external.OnDestroy
+org.firstinspires.ftc.ftccommon.external.WebHandlerRegistrar
 ```
 
 =========
