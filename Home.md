@@ -45,19 +45,6 @@ If you're having trouble locating that .jar file, or if you're not sure how to u
 
 Then just download that .jar or .aar file to local storage such as your laptop or to a team Google drive.
 
-=============
-
-https://jar-download.com/artifacts/org.apache.commons/commons-math3
-
-https://javadoc.io/doc/org.apache.commons/commons-math3/latest/index.html
-
-https://stackoverflow.com/questions/30883702/guidance-needed-on-using-apache-commons-math
-
-https://commons.apache.org/proper/commons-math/userguide/stat.html#a1.3_Frequency_distributions
-
-https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/commons/math3/stat/Frequency.html
-
-
 
 
 Step 2 - Upload archive file
@@ -137,29 +124,47 @@ Meet with the Blocks programmer(s) to explain the new features.  Consider writin
 
 Examples
 
-The first example uses a "homemade" library, simplified for testing this FTC feature.
-
-The .jar file is available here.
-
+The first example uses a simplified "homemade" library called OBJ Math Functions.  The .jar file can be downloaded here:
 https://github.com/WestsideRobotics/FTC-Libraries/wiki/Libraries/ObjMathFunctions.jar
 
+This library is not annotated specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
 
-ObjMathFunctions.jar is an external library that's not annotated. It should work in OBJ, but no Blocks will appear for it in the toolbox.
+The library contains a class called `com.google.ftc.software.obj.MoreMath`, with methods `sum`, `min`, `max`, `average`, and `hypot`.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
 
-It contains 4 methods,
+
+
+
+
+
 
 
 
 he 4 libraries are:
 JavaMathFunctions.jar - this jar contains a class name com.google.ftc.software.java.MoreMath, with public methods average, hypot, min, max, and sum.
+
 JniMathFunctions-release.aar - this aar contains a class name com.google.ftc.software.jni.IntegerMath, with public methods add, subtract, multiply, and divide.
+
 RevPotentiometer-release.aar - this aar contains a class named com.google.ftc.hardware.rev.RevPotentiometer, which is a hardware device class for the REV Potentiometer. After the aar file has been uploaded, you can configure your robot's Analog Input Devices and choose REV Potentiometer. It has a public method named getRotation.
+
 SillyRevTouchSensor-release.aar - this aar contains a class named com.google.ftc.hardware.sillyrev.SillyRevTouchSensor, which is a hardware device class for the REV Touch Sensor. After the aar file has been uploaded, you can configure your robot's Digital Devices and choose Silly REV Touch Sensor. It has a public method named isPressed.
+
+=============
+
+https://jar-download.com/artifacts/org.apache.commons/commons-math3
+
+https://javadoc.io/doc/org.apache.commons/commons-math3/latest/index.html
+
+https://stackoverflow.com/questions/30883702/guidance-needed-on-using-apache-commons-math
+
+https://commons.apache.org/proper/commons-math/userguide/stat.html#a1.3_Frequency_distributions
+
+https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/commons/math3/stat/Frequency.html
+
 
 
 
 ===============
-The class is com.google.ftc.software.obj.MoreMath, with methods sum, min, max, average, and hypot.
+
 
 
 ===========
