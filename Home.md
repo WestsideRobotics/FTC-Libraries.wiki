@@ -221,41 +221,48 @@ Another scenario: two laptops and only one RC device.  Both laptops can connect 
 
 Obviously this provides advanced functions previously available only to Android Studio teams.
 
-Secondly more of your team members can continue programming the robot in Blocks 
-while other students, if they want to, can advance their Java skills and still contribute to the team's actual robot programming.
+Secondly, more of your team members can continue programming the robot in Blocks.  Meanwhile other students, if they want to, can advance their Java skills and still contribute to the team's actual robot programming.
 
-So often I see teams where 1 student has moved far ahead with their Java skills, and becomes the team programmer -- the only programmer, and nobody else has the chance to  learn and contribute basic programming.
+So often FTC teams have 1 student who has moved far ahead with their Java skills, and becomes the team programmer -- the _**only**_ programmer, and nobody else has the chance to learn and contribute basic programming.
 
-I think of this new possible arrangement as: "nobody is left out, and nobody is held back".
+This can allow a new possible arrangement: "nobody is left out, and nobody is held back".
 
-As a 3rd benefit, judges love to hear about Outreach.
-For example you could develop useful Blocks for beginner teams.
-Or you share ideas and tips with other advanced teams who are doing the same kind of development.
-Thirdly I encourage you to communicate with library developers.  this is a good opportunity for real-world interaction with specialists, sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
+As a third benefit, judges love to hear about Outreach.  For example you could develop useful Blocks for beginner teams.  Or you share ideas and tips with other advanced teams who are doing the same kind of development.  Thirdly you are encouraged to communicate with library developers.  This is a good opportunity for real-world interaction with specialists, sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
 
-=============
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
 
 ## Advanced
 
-This slide shows some technical details that might apply to very Advanced use of the external libraries feature
+Here are some technical details that might apply to very advanced use of the external libraries feature.  Most teams will not need to refer to these items.
 
-Most teams will not need to refer to these items.
+- .aar files with assets are not supported
+- External libraries can include .so files for native code
+- External libraries can add new hardware devices with these annotations:
+```java
+     @AnalogSensorType
+     @DeviceProperties 		
+     @DigitalIoDeviceType
+     @I2cDeviceType 		
+     @MotorType 			
+     @ServoType
+     // com.qualcomm.robotcore.hardware.configuration.annotations
+```
 
-They do appear in the readme document at the FTC GitHub repo, or you can refer to this slide later when it's all posted online
+- External libraries can add new functionality to the Robot Controller with these annotations:
+```java
+     @OnCreate
+     @OnCreateEventLoop		
+     @OnCreateMenu
+     @OnDestroy
+     @WebHandlerRegistrar
+     // org.firstinspires.ftc.ftccommon.external
+```
 
 =========
 
-
-<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
-
-
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
-
-
 
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
 
