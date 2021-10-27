@@ -63,12 +63,10 @@ In OnBot Java (OBJ) click the upload icon, normally used to upload a regular Jav
 
 Instead, select the .jar or .aar library file to upload.
 
-OnBot Java will recognize that it's an archive file, and will automatically create a folder called External Libraries.  This folder will appear above Teamcode. 
+OnBot Java will recognize that it's an archive file, and will automatically create a folder called `ExternalLibraries`.  This folder will appear above `Teamcode`. 
 
-Image: External Libraries screenshot
-
-<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+<p align="center">[[/images/400-folder-and-wrench.png|ExternalLibraries folder and Build Everything icon]]
+<br><i><b>ExternalLibraries folder and Build Everything icon</b></i><p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
@@ -82,11 +80,7 @@ So, you can just start programming!
 
 First import the class. You know the class name because you read about it in the library documentation.  And you know the method names and how they work, including the inputs and outputs (and their Java types).  This tutorial does not offer Java programming instruction.
 
-Remember, when all your programming is finished, click the `Build Everything` icon.  
-
-Image Build Everything
-<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+Remember, when all your programming is finished, click the `Build Everything` icon (see image above).
 
 In **Step 3B** you create a myBlock, which can modify the library method, or not.  It depends on the functionality you want to provide to your Blocks programmer.
 
@@ -173,9 +167,26 @@ parameterLabels = {"value 1", "value 2"}
            }
 ```
 
+This myBlock contains only the library method and uses the same inputs and output.  This is considered a 'wrapper method'.
+
 Note that myAverage is a ```static``` method, required for all myBlock methods.  Learn more about myBlocks [here](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
+Here is the myBlock that will appear in the Blocks toolbox (menu):
+
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Integer Math; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/IntegerMath.jar).
+
+This library is **not annotated** specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
+
+The library contains a class called ```com.google.ftc.software.obj.MoreMath```, with methods ```sum```, ```min```, ```max```, ```average```, and ```hypot```.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
+
+Under Step 3A, you would use, for example, the ```average``` method for your own OnBot Java programming, not providing it to Blocks.
+
 
 he 4 libraries are:
 JavaMathFunctions.jar - this jar contains a class name com.google.ftc.software.java.MoreMath, with public methods average, hypot, min, max, and sum.
