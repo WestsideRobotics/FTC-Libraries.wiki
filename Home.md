@@ -141,6 +141,9 @@ The first example uses a "homemade" library, simplified for testing this FTC fea
 
 The .jar file is available here.
 
+https://github.com/WestsideRobotics/FTC-Libraries/wiki/Libraries/ObjMathFunctions.jar
+
+
 ObjMathFunctions.jar is an external library that's not annotated. It should work in OBJ, but no Blocks will appear for it in the toolbox.
 
 It contains 4 methods,
