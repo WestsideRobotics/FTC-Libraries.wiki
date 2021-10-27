@@ -54,16 +54,14 @@ Copy the .jar or .aar file to your programming laptop, if the file is not stored
 
 Connect your laptop via Wi-Fi to a Robot Controller device that's running the FTC RC app (version 7.0 or higher).  Open the Chrome browser, and open OnBot Java (see instructions at Program and Manage, on the RC phone or its paired Driver Station device).
 
-In OnBot Java (OBJ) click the upload icon, normally used to upload a regular Java file stored in the Teamcode folder.
+In OnBot Java (OBJ) click the upload icon, normally used to upload a regular Java file to the `teamcode` folder.
 
+<p align="center">[[/images/380-upload-icon.png|Upload icon]]
+<br><i><b>Upload icon in OnBot Java</b></i><p>
 
-<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+Instead, select the .jar or .aar library file to upload from the laptop.
 
-
-Instead, select the .jar or .aar library file to upload.
-
-OnBot Java will recognize that it's an archive file, and will automatically create a folder called `ExternalLibraries`.  This folder will appear above `Teamcode`. 
+OnBot Java will recognize that it's an archive file, and will automatically create a folder called `ExternalLibraries`.  This folder will appear above the `teamcode` folder. 
 
 <p align="center">[[/images/400-folder-and-wrench.png|ExternalLibraries folder and Build Everything icon]]
 <br><i><b>ExternalLibraries folder and Build Everything icon</b></i><p>
@@ -173,29 +171,30 @@ Note that myAverage is a ```static``` method, required for all myBlock methods. 
 
 Here is the myBlock that will appear in the Blocks toolbox (menu):
 
-<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
-<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+<p align="center">[[/images/500-myBlock-average.png|myBlock average]]
+<br><i><b>myBlock using library method MoreMath.average</b></i><p>
 
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
 Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Integer Math; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/IntegerMath.jar).
 
-This library is **not annotated** specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
+This library contains a class name ```com.google.ftc.software.jni.IntegerMath```, with public methods ```add```, ```subtract```, ```multiply``` and ```divide```.
 
-The library contains a class called ```com.google.ftc.software.obj.MoreMath```, with methods ```sum```, ```min```, ```max```, ```average```, and ```hypot```.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
+This library **is annotated** specifically for FTC use, as described above.  Its 4 "pass-through" methods will automatically appear as Blocks:
 
-Under Step 3A, you would use, for example, the ```average``` method for your own OnBot Java programming, not providing it to Blocks.
+<p align="center">[[/images/510-Integer-Math-Blocks.png|Integer Math Blocks]]
+<br><i><b>Pass-through methods from the Integer Math annotated library</b></i><p>
 
+You **could** also use these methods in OnBot Java, including to create a myBlock.  This might be needed only if you want to also provide a custom version of a pass-through method.  But you don't need **any** OnBot Java file to support this library or its methods; that's done automatically by OnBot Java when it processes the library at upload.
 
-he 4 libraries are:
-JavaMathFunctions.jar - this jar contains a class name com.google.ftc.software.java.MoreMath, with public methods average, hypot, min, max, and sum.
+Here are three other "homemade" libraries, all **annotated**.  Feel free to experiment with these.
 
-JniMathFunctions-release.aar - this aar contains a class name com.google.ftc.software.jni.IntegerMath, with public methods add, subtract, multiply, and divide.
+- [JavaMathFunctions.jar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JavaMathFunctions.jar) contains a class name ```com.google.ftc.software.java.MoreMath```, with public methods ```average```, ```hypot```, ```min```, ```max``` and ```sum```.
 
-RevPotentiometer-release.aar - this aar contains a class named com.google.ftc.hardware.rev.RevPotentiometer, which is a hardware device class for the REV Potentiometer. After the aar file has been uploaded, you can configure your robot's Analog Input Devices and choose REV Potentiometer. It has a public method named getRotation.
+- [RevPotentiometer.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/RevPotentiometer.aar) contains a class named ```com.google.ftc.hardware.rev.RevPotentiometer```, which is a hardware device class for the REV Potentiometer. After the .aar file has been uploaded, configure your robot's Analog Input Devices and choose REV Potentiometer. It has a public method named ```getRotation```.
 
-SillyRevTouchSensor-release.aar - this aar contains a class named com.google.ftc.hardware.sillyrev.SillyRevTouchSensor, which is a hardware device class for the REV Touch Sensor. After the aar file has been uploaded, you can configure your robot's Digital Devices and choose Silly REV Touch Sensor. It has a public method named isPressed.
+- [SillyRevTouchSensor.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/SillyRevTouchSensor.aar) contains a class named ```com.google.ftc.hardware.sillyrev.SillyRevTouchSensor```, which is a hardware device class for the REV Touch Sensor. After the .aar file has been uploaded, configure your robot's Digital Devices and choose Silly REV Touch Sensor. It has a public method named ```isPressed```.
 
 =============
 
