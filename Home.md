@@ -4,10 +4,9 @@
 
 <br>
 
-
 v01 dated 10/27/2021
 
-Intro
+## Intro
 
 FTC Blocks and OnBot Java programmers can now use external libraries, starting with SDK 7.0 released for the Freight Frenzy season.  This capability already existed for FTC programmers using Android Studio.
 
@@ -17,7 +16,7 @@ Note: This new capability exists for an FTC Robot Controller (RC) running Androi
 
 This tutorial describes how to use external libraries, and provides some simple and real-world examples.
 
-Overview
+## Overview
 
 It's a simple process with three basic steps.
 
@@ -33,7 +32,9 @@ Step 3 has 3 variations, depending on how you plan to use the library.
 
 **Step 3c** is a special case, where you want to make the library method directly available to the Blocks user, **without creating a myBlock**.  This can be done, if the library is specially annotated by its author.
 
-Step 1 - Select library, get archive file
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+## Step 1 - Select library, get archive file
 
 There are hundreds of code libraries available on the internet.  In Step 1, you find a library with specialized functions (methods) that you want to use.  Start with a web search, or get suggestions from other FTC teams.
 
@@ -45,9 +46,9 @@ If you're having trouble locating that .jar file, or if you're not sure how to u
 
 Then just download that .jar or .aar file to local storage such as your laptop or to a team Google drive.
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-
-Step 2 - Upload archive file
+## Step 2 - Upload archive file
 
 Copy the .jar or .aar file to your programming laptop, if the file is not stored there already.
 
@@ -55,14 +56,23 @@ Connect your laptop via Wi-Fi to a Robot Controller device that's running the FT
 
 In OnBot Java (OBJ) click the upload icon, normally used to upload a regular Java file stored in the Teamcode folder.
 
+
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+
+
 Instead, select the .jar or .aar library file to upload.
 
 OnBot Java will recognize that it's an archive file, and will automatically create a folder called External Libraries.  This folder will appear above Teamcode. 
 
 Image: External Libraries screenshot
 
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
 
-Step 3 - Programming
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+## Step 3 - Programming
 
 The programming step has several variations depending on how you're planning to use the External Library code.
 
@@ -75,7 +85,8 @@ First import the class. You know the class name because you read about it in the
 Remember, when all your programming is finished, click the `Build Everything` icon.  
 
 Image Build Everything
-
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
 
 In **Step 3B** you create a myBlock, which can modify the library method, or not.  It depends on the functionality you want to provide to your Blocks programmer.
 
@@ -87,20 +98,19 @@ Alternatively, the library method might have **more** parameters than your Block
 
 As a reminder, creating a myBlock requires only these two items:
 
- - Extend your existing OpMode class with `BlocksOpModeCompanion`. 
- - Place the annotation `@ExportToBlocks` immediately before each myBlock method.
+ - Extend your existing OpMode class with ```BlocksOpModeCompanion```. 
+ - Place the annotation ```@ExportToBlocks``` immediately before each myBlock method.
 
-For more info, see the separate myBlock tutorial here:
-https://github.com/WestsideRobotics/FTCmyBlocks/wiki
+For more info, see the separate myBlock tutorial [here](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
 
 **Step 3C** assumes you simply want to provide the library methods **directly** to the Blocks user, without even creating a myBlock.  In fact this doesn't need a specific OnBot Java file at all.
 
 You must ask the library developer to add two FTC annotations, then provide you a fresh .jar or .aar file.  The changes are:
 
- - Place the annotation `@org.firstinspires.ftc.robotcore.external.ExportClassToBlocks` before the library class declaration.
+ - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportClassToBlocks``` before the library class declaration.
 
- - Place the annotation `@org.firstinspires.ftc.robotcore.external.ExportToBlocks` before each library method to be exposed (shared or passed through to Blocks).
+ - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportToBlocks``` before each library method to be exposed (shared or passed through to Blocks).
 
 When you have that file with its annotations, upload it in OnBot Java, and click `Build Everything`.  That's it!
 
@@ -108,9 +118,9 @@ It doesn't matter which Java file (if any) is currently open in OBJ; no such fil
 
 See further below for examples of these 3 steps.
 
-============
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-**Blocks User Training and Documentation**
+## Blocks User Training and Documentation
 
 For Step 3B or Step 3C, the Blocks user must learn how to use the new myBlocks or the new pass-through Blocks.  That's your job, as the Java developer who created this feature.
 
@@ -120,24 +130,52 @@ Image: block with icon (and tooltip and goodlabels?
 
 Meet with the Blocks programmer(s) to explain the new features.  Consider writing a short description, for their future reference.  Encourage users to give you feedback, to improve your code.  Congratulations, you are now a Java developer!
 
-===============
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-Examples
+## Examples
 
-The first example uses a simplified "homemade" library called OBJ Math Functions.  The .jar file can be downloaded here:
-https://github.com/WestsideRobotics/FTC-Libraries/wiki/Libraries/ObjMathFunctions.jar
+The first example uses a very basic "homemade" library called OBJ Math Functions.  To get your own copy, click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/ObjMathFunctions.jar).
 
-This library is not annotated specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
+This library is **not annotated** specifically for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its features with Blocks programmers.  Lacking annotations, this library cannot provide direct "pass-through" methods (Step 3C) to Blocks.
 
-The library contains a class called `com.google.ftc.software.obj.MoreMath`, with methods `sum`, `min`, `max`, `average`, and `hypot`.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
+The library contains a class called ```com.google.ftc.software.obj.MoreMath```, with methods ```sum```, ```min```, ```max```, ```average```, and ```hypot```.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
 
+Under Step 3A, you would use, for example, the ```average``` method for your own OnBot Java programming, not providing it to Blocks.
 
+Add this to your list of import statements:
+```java
+import com.google.ftc.software.obj.MoreMath;
+```
 
+Then simply use the method in your Java code:
+```java
+int A = 5;
+int B = 7;
+int myTotal = MoreMath.average(A, B);
+```
 
+Under Step 3B, let's create your own Average Block (even though regular FTC Blocks can easily do this already).
 
+First, extend the class:
+```java
+public class librariesExample extends BlocksOpModeCompanion {
+```
 
+The myBlock method might read:
+```java
+@ExportToBlocks (
+comment = "This myBlock returns the average of 2 numeric inputs.",
+tooltip = "average 2 inputs",
+parameterLabels = {"value 1", "value 2"}
+    )
+    public static double myAverage(double input1, double input2) {
+           return MoreMath.average(input1, input2);
+           }
+```
 
+Note that myAverage is a ```static``` method, required for all myBlock methods.  Learn more about myBlocks [here](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
 he 4 libraries are:
 JavaMathFunctions.jar - this jar contains a class name com.google.ftc.software.java.MoreMath, with public methods average, hypot, min, max, and sum.
@@ -162,14 +200,10 @@ https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/common
 
 
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-===============
+## Special Case
 
-
-
-===========
-
-**Special Case**
 Omit pass-through Blocks for an FTC-annotated library
 You might prefer to provide **only** myBlocks to your Blocks programmers, even if the library is annotated for direct pass-through.  For example you might feel that your myBlocks design and documentation are easier to work with.
 By simply deleting the uploaded library from OnBot Java, the direct Blocks are gone. The myBlocks remain and still work, because the SDK cannot re-build (`Build Everything` does not work). But then you as OBJ programmer cannot continue working, at least not making clean builds.
@@ -181,9 +215,9 @@ If that laptop is shared by you and the Blocks programmers, you could re-upload 
 
 Another scenario: two laptops and only one RC device.  Both laptops can connect to the Wi-Fi network of the RC device (yes, that works!).  One laptop can work in Blocks, while the other works in OnBot Java.  When an annotated library is deleted in OBJ after `Build Everything`, the direct Blocks won't appear.  If that library is then re-uploaded in OBJ, programming can continue. Repeat the Build/delete/re-upload cycle as needed.
 
-========
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-**Benefits**
+## Benefits
 
 Obviously this provides advanced functions previously available only to Android Studio teams.
 
@@ -199,11 +233,12 @@ For example you could develop useful Blocks for beginner teams.
 Or you share ideas and tips with other advanced teams who are doing the same kind of development.
 Thirdly I encourage you to communicate with library developers.  this is a good opportunity for real-world interaction with specialists, sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
 
-
 =============
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
 
+## Advanced
 
 This slide shows some technical details that might apply to very Advanced use of the external libraries feature
 
@@ -211,4 +246,16 @@ Most teams will not need to refer to these items.
 
 They do appear in the readme document at the FTC GitHub repo, or you can refer to this slide later when it's all posted online
 
+=========
+
+
+<p align="center">[[/images/a0110-sampleInchesToDrive-circle.png|sample myBlock, return encoder counts]]
+<br><i><b>sample myBlock: return encoder target value based on inputs</b></i><p>
+
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+
+
+<i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
 
