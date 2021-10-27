@@ -1,0 +1,206 @@
+<br>
+
+# External Libraries in OnBot Java and Blocks
+
+<br>
+
+
+v01 dated 10/27/2021
+
+Intro
+
+FTC Blocks and OnBot Java programmers can now use external libraries, starting with SDK 7.0 released for the Freight Frenzy season.  This capability already existed for FTC programmers using Android Studio.
+
+An external library is a collection of specialized software ready for public use, and typically available from a website or repository, called a 'repo'.  You don't need to know its inner workings, just how to use it.  This tutorial shows how to use a library's features in your FTC OpModes.
+
+Note: This new capability exists for an FTC Robot Controller (RC) running Android 7 & and higher.  Moto G 2nd Gen and Moto G 3rd Gen RC phones cannot use this feature.
+
+This tutorial describes how to use external libraries, and provides some simple and real-world examples.
+
+Overview
+
+It's a simple process with three basic steps.
+
+**Step 1**, find a library with features you want to use, and get its .jar or .aar file.  
+
+**Step 2**, upload that file in OnBot Java
+
+Step 3 has 3 variations, depending on how you plan to use the library.
+
+**Step 3a** assumes you want to use a library function, or _method_, in OnBot Java only.  Namely you are **not** planning to make that method available for Blocks users.
+
+**Step 3b** assumes that you **do** want to provide the library method to a Blocks user, by creating a special Block called a myBlock.  MyBlocks are not new with 7.0, but now you can use library code in that myBlock.  You can create your myBlock to have the exactly same inputs and outputs as the library method, or slightly different inputs and outputs.
+
+**Step 3c** is a special case, where you want to make the library method directly available to the Blocks user, **without creating a myBlock**.  This can be done, if the library is specially annotated by its author.
+
+Step 1 - Select library, get archive file
+
+There are hundreds of code libraries available on the internet.  In Step 1, you find a library with specialized functions (methods) that you want to use.  Start with a web search, or get suggestions from other FTC teams.
+
+It's best to choose a repo with a well documented interface.  Review its documentation or API, learn what the methods can do, and learn about inputs required and the outputs provided.
+
+If that's something you want to use , then try to find the .jar or .aar file.  The .jar suffix means Java Archive and .aar means a similar format called Android Archive.  This is a compressed file containing the entire collection of code that you want, in a single file.  It's similar to a zip file that you may have used for general web downloads.
+
+If you're having trouble locating that .jar file, or if you're not sure how to use that library, you are encouraged to contact the repo owner or developer.  They often enjoy hearing how programmers plan to use their code, and would be happy to help you get started.  Don't be intimidated, they are often willing to help.
+
+Then just download that .jar or .aar file to local storage such as your laptop or to a team Google drive.
+
+=============
+
+https://jar-download.com/artifacts/org.apache.commons/commons-math3
+
+https://javadoc.io/doc/org.apache.commons/commons-math3/latest/index.html
+
+https://stackoverflow.com/questions/30883702/guidance-needed-on-using-apache-commons-math
+
+https://commons.apache.org/proper/commons-math/userguide/stat.html#a1.3_Frequency_distributions
+
+https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/commons/math3/stat/Frequency.html
+
+
+
+
+Step 2 - Upload archive file
+
+Copy the .jar or .aar file to your programming laptop, if the file is not stored there already.
+
+Connect your laptop via Wi-Fi to a Robot Controller device that's running the FTC RC app (version 7.0 or higher).  Open the Chrome browser, and open OnBot Java (see instructions at Program and Manage, on the RC phone or its paired Driver Station device).
+
+In OnBot Java (OBJ) click the upload icon, normally used to upload a regular Java file stored in the Teamcode folder.
+
+Instead, select the .jar or .aar library file to upload.
+
+OnBot Java will recognize that it's an archive file, and will automatically create a folder called External Libraries.  This folder will appear above Teamcode. 
+
+Image: External Libraries screenshot
+
+
+Step 3 - Programming
+
+The programming step has several variations depending on how you're planning to use the External Library code.
+
+**Step 3A** assumes you want to use the library method only in your Java program or OpMode, and **not** provide it to Blocks users.  Or perhaps your team doesn't work with Blocks at all.
+
+So, you can just start programming!  
+
+First import the class. You know the class name because you read about it in the library documentation.  And you know the method names and how they work, including the inputs and outputs (and their Java types).  This tutorial does not offer Java programming instruction.
+
+Remember, when all your programming is finished, click the `Build Everything` icon.  
+
+Image Build Everything
+
+
+In **Step 3B** you create a myBlock, which can modify the library method, or not.  It depends on the functionality you want to provide to your Blocks programmer.
+
+**Unmodified** means that your myBlock simply calls the library method, using exactly the same inputs and outputs.  This might be called a _wrapper method_.
+
+Or, your myBlock can use the library method as a **utility function**, performing a specific task in or for your larger myBlock method.  In other words, your myBlock **supplements** what the library method can do.
+
+Alternatively, the library method might have **more** parameters than your Blocks user needs, so you want a **simpler** interface.  Your OBJ code can satisfy extra parameters without exposing them to the user of your myBlock.
+
+As a reminder, creating a myBlock requires only these two items:
+
+ - Extend your existing OpMode class with `BlocksOpModeCompanion`. 
+ - Place the annotation `@ExportToBlocks` immediately before each myBlock method.
+
+For more info, see the separate myBlock tutorial here:
+https://github.com/WestsideRobotics/FTCmyBlocks/wiki
+
+
+**Step 3C** assumes you simply want to provide the library methods **directly** to the Blocks user, without even creating a myBlock.  In fact this doesn't need a specific OnBot Java file at all.
+
+You must ask the library developer to add two FTC annotations, then provide you a fresh .jar or .aar file.  The changes are:
+
+ - Place the annotation `@org.firstinspires.ftc.robotcore.external.ExportClassToBlocks` before the library class declaration.
+
+ - Place the annotation `@org.firstinspires.ftc.robotcore.external.ExportToBlocks` before each library method to be exposed (shared or passed through to Blocks).
+
+When you have that file with its annotations, upload it in OnBot Java, and click `Build Everything`.  That's it!
+
+It doesn't matter which Java file (if any) is currently open in OBJ; no such file is needed for this feature.  The Blocks user will see those library-annotated "pass-through" methods appear in the Blocks toolbox (menu), with the method's actual inputs and outputs.
+
+See further below for examples of these 3 steps.
+
+============
+
+**Blocks User Training and Documentation**
+
+For Step 3B or Step 3C, the Blocks user must learn how to use the new myBlocks or the new pass-through Blocks.  That's your job, as the Java developer who created this feature.
+
+Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for variables), clear tooltips and detailed comments.  The comments appear in a text box after clicking the blue question-mark icon on that Block.  Tell your users it's there.
+
+Image: block with icon (and tooltip and goodlabels?
+
+Meet with the Blocks programmer(s) to explain the new features.  Consider writing a short description, for their future reference.  Encourage users to give you feedback, to improve your code.  Congratulations, you are now a Java developer!
+
+===============
+
+Examples
+
+The first example uses a "homemade" library, simplified for testing this FTC feature.
+
+The .jar file is available here.
+
+ObjMathFunctions.jar is an external library that's not annotated. It should work in OBJ, but no Blocks will appear for it in the toolbox.
+
+It contains 4 methods,
+
+
+
+he 4 libraries are:
+JavaMathFunctions.jar - this jar contains a class name com.google.ftc.software.java.MoreMath, with public methods average, hypot, min, max, and sum.
+JniMathFunctions-release.aar - this aar contains a class name com.google.ftc.software.jni.IntegerMath, with public methods add, subtract, multiply, and divide.
+RevPotentiometer-release.aar - this aar contains a class named com.google.ftc.hardware.rev.RevPotentiometer, which is a hardware device class for the REV Potentiometer. After the aar file has been uploaded, you can configure your robot's Analog Input Devices and choose REV Potentiometer. It has a public method named getRotation.
+SillyRevTouchSensor-release.aar - this aar contains a class named com.google.ftc.hardware.sillyrev.SillyRevTouchSensor, which is a hardware device class for the REV Touch Sensor. After the aar file has been uploaded, you can configure your robot's Digital Devices and choose Silly REV Touch Sensor. It has a public method named isPressed.
+
+
+
+===============
+The class is com.google.ftc.software.obj.MoreMath, with methods sum, min, max, average, and hypot.
+
+
+===========
+
+**Special Case**
+Omit pass-through Blocks for an FTC-annotated library
+You might prefer to provide **only** myBlocks to your Blocks programmers, even if the library is annotated for direct pass-through.  For example you might feel that your myBlocks design and documentation are easier to work with.
+By simply deleting the uploaded library from OnBot Java, the direct Blocks are gone. The myBlocks remain and still work, because the SDK cannot re-build (`Build Everything` does not work). But then you as OBJ programmer cannot continue working, at least not making clean builds.
+ 
+A solution is for the Blocks programmers and the OnBot Java programmers (you) to work on separate RC devices.  Download the Java files work to the laptop hard drive, delete the .jar file in OBJ, then hand off the RC device to the Blocks programmers.  They can connect that RC device to their own laptop, and program in Blocks.  The direct Blocks will not appear.
+Meanwhile connect the Java programming laptop to another RC device, and re-upload the Java files (and .jar files).  Back in business!
+If you forgot to delete the .jar file in OBJ, they can be deleted manually from the RC device used by the Blocks programmers.  Use a file manager app, or plug into a laptop with the phone set to "transfer files" (MTP) mode.  Navigate to the FIRST folder, and simply delete the .jar file.  There's no need to also delete the subfolder with the same name.
+If that laptop is shared by you and the Blocks programmers, you could re-upload the .jar file whenever needed for your OnBot Java programming sessions.  When finished, click `Build Everything`, then delete the .jar file.  The Blocks software will run your myBlocks using that library's methods, but will not display the actual pass-through Blocks.
+
+Another scenario: two laptops and only one RC device.  Both laptops can connect to the Wi-Fi network of the RC device (yes, that works!).  One laptop can work in Blocks, while the other works in OnBot Java.  When an annotated library is deleted in OBJ after `Build Everything`, the direct Blocks won't appear.  If that library is then re-uploaded in OBJ, programming can continue. Repeat the Build/delete/re-upload cycle as needed.
+
+========
+
+**Benefits**
+
+Obviously this provides advanced functions previously available only to Android Studio teams.
+
+Secondly more of your team members can continue programming the robot in Blocks 
+while other students, if they want to, can advance their Java skills and still contribute to the team's actual robot programming.
+
+So often I see teams where 1 student has moved far ahead with their Java skills, and becomes the team programmer -- the only programmer, and nobody else has the chance to  learn and contribute basic programming.
+
+I think of this new possible arrangement as: "nobody is left out, and nobody is held back".
+
+As a 3rd benefit, judges love to hear about Outreach.
+For example you could develop useful Blocks for beginner teams.
+Or you share ideas and tips with other advanced teams who are doing the same kind of development.
+Thirdly I encourage you to communicate with library developers.  this is a good opportunity for real-world interaction with specialists, sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
+
+
+=============
+
+
+
+
+This slide shows some technical details that might apply to very Advanced use of the external libraries feature
+
+Most teams will not need to refer to these items.
+
+They do appear in the readme document at the FTC GitHub repo, or you can refer to this slide later when it's all posted online
+
+
