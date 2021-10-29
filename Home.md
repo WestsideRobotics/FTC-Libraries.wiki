@@ -118,7 +118,8 @@ For Step 3B or Step 3C, your Blocks users must be taught how to use the new myBl
 
 Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for variables), clear tooltips and detailed comments.  The comments appear in a text box that expands after clicking the blue question-mark icon on that Block.  Tell your users it's there.
 
-Image: block with icon (and tooltip and goodlabels?
+<p align="center">[[/images/450-wiggle-myBlock.png|wiggle servo myBlock]]
+<br><i><b>myBlock documented using comment, tooltip and input labels</b></i><p>
 
 Meet with your team's Blocks programmer(s) to explain the new features.  Consider writing a short description, for their future reference.  Encourage users to give you feedback, to improve your code.  Congratulations, you are now a Java developer!
 
@@ -156,13 +157,13 @@ public class librariesExample extends BlocksOpModeCompanion {
 The myBlock method might read:
 ```java
 @ExportToBlocks (
-comment = "This myBlock returns the average of 2 numeric values.",
-tooltip = "average 2 inputs",
-parameterLabels = {"value 1", "value 2"}
-    )
-    public static double myAverage(double input1, double input2) {
-           return MoreMath.average(input1, input2);
-           }
+    comment = "This myBlock returns the average of 2 numeric values.",
+    tooltip = "average 2 inputs",
+    parameterLabels = {"value 1", "value 2"}
+)
+public static double myAverage(double input1, double input2) {
+    return MoreMath.average(input1, input2);
+}
 ```
 
 This myBlock contains only the library method and uses the same inputs and output, an example of a 'wrapper method'.
@@ -171,7 +172,7 @@ Note that myAverage is a ```static``` method, required for all myBlock methods. 
 
 Here is the myBlock that will appear in the Blocks toolbox (menu):
 
-<p align="center">[[/images/500-myBlock-average.png|myBlock average]]
+<p align="center">[[/images/460-myAverage-myBlock.png|myAverage myBlock]]
 <br><i><b>myBlock using library method MoreMath.average</b></i><p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
