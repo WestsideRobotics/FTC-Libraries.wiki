@@ -31,7 +31,7 @@ Step 3 has three variations, depending on your planned use of the library.
 
 **Step 3B** assumes that you **do** want to provide the library method to a Blocks user, by creating a special Block called a myBlock.  MyBlocks are not new with 7.0, but now you can use library code in that myBlock.  You can create your myBlock to have the exactly same inputs and outputs as the library method, or slightly different inputs and outputs.
 
-**Step 3C** is a special case, where the library method is made available directly to the Blocks user, **without creating a myBlock**.  This can be done, if the library is specially annotated by its author.
+**Step 3C** is a different scenario, where the library method is made available directly to the Blocks user, **without creating a myBlock**.  This can be done, if the library is specially annotated by its author.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
@@ -142,9 +142,9 @@ import com.google.ftc.software.obj.MoreMath;
 
 Then simply use the method in your Java code:
 ```java
-int A = 5;
-int B = 7;
-int myTotal = MoreMath.average(A, B);
+double A = 5.0;
+double B = 7.0;
+double myAverage = MoreMath.average(A, B);
 ```
 
 Under **Step 3B**, let's create your own custom Block called "myAverage".  _This is just an exercise; regular FTC Blocks can easily average two numbers._
