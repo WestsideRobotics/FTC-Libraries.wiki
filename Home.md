@@ -10,7 +10,9 @@ DRAFT v01 dated 10/30/2021
 
 FTC Blocks and OnBot Java programmers can use external libraries, starting with SDK 7.0 released for the Freight Frenzy season.  This capability previously existed for FTC programmers using Android Studio.
 
-An external library is a collection of specialized software ready for public use, and typically available from a website or repository, called a 'repo'.  You don't need to know its inner workings, just what it does and how to use it.  This tutorial shows how to incorporate a library's features into your FTC OpModes, and provides simple examples.
+An external library is a collection of specialized software ready for public use, and typically available from a website or repository, called a 'repo'.  You don't need to know its inner workings, just what it does and how to use it.
+
+This beginner-level tutorial shows how to incorporate a library's features into your FTC OpModes, and provides simple examples.  It does not teach Java.
 
 Many thanks to [Liz Looney](https://github.com/lizlooney) who developed this capability, along with myBlocks and many other useful features of FTC software.
 
@@ -223,7 +225,9 @@ Here are three other "homemade" libraries, all **annotated**.  Feel free to expe
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
-Let's begin by seeking a simple example that doesn't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
+Ideally, the library's .jar or .aar file encompasses all the classes you'll need.  A good example is EasyOpenCV, designed and ready for FTC use.  See the simple instructions [here](https://github.com/OpenFTC/EasyOpenCV#installation-instructions-onbotjava).
+
+General, non-FTC libraries might involve a longer journey.  Let's begin by seeking a simple example that doesn't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
 
 [Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Browsing there, let's pick a math topic at random... **geometry**!  Who doesn't like geometry?
 
@@ -237,13 +241,13 @@ The green circled method `Interval.contains()` returns a Boolean (true or false)
 Two things, circled in yellow above, must be done before using `contains()`.
 
 - The range must be pre-defined using a method `Interval.of()`, which takes three parameters: range low limit, range high limit, and `precision`.
-- We must specify `precision`, which (we will soon learn) evaluates edge cases near the range limits; computers sometimes convert the number "3" into, say, 2.9999999 or 3.0000001.
+- We must specify `precision`, which (we will soon learn) evaluates edge cases near the range limits; computers sometimes convert the number "4" into, say, 3.9999999 or 4.0000001.
 
-Having selected our goal, we must now find the relevant .jar or .aar file.  Clicking the Downloads link brings us [here](https://commons.apache.org/proper/commons-geometry/download_geometry.cgi).  We want Binaries, not Source.  _"Binary releases contain computer readable version of the application, meaning it is compiled. Source releases contain human readable version of the application, meaning it has to be compiled before it can be used."_
+Having selected our goal, we must now find the relevant .jar or .aar file.  Clicking the Downloads link brings us [here](https://commons.apache.org/proper/commons-geometry/download_geometry.cgi).  We want Binaries, not Source.
 
-There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip](https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing the full documentation on this geometry library, the offline version of the website content.
+There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip](https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing this library's documentation, the offline version of the website content.
 
-We can see the .jar files are organized into 5 categories, or [Project Modules](https://commons.apache.org/proper/commons-geometry/modules.html):
+The .jar files are organized into 5 categories, or [Project Modules](https://commons.apache.org/proper/commons-geometry/modules.html):
 - Geometry Core
 - Geometry Euclidean
 - Geometry Spherical
@@ -271,7 +275,7 @@ Also see the yellow-circled method `Interval.of()`, with its third parameter of 
 <p align="center">[[/images/740-Javadoc-DoubleEquivalence.png|Javadoc DoubleEquivalence]]
 <br><i><b>Javadoc showing Precision.DoubleEquivalence interface</b></i><p>
 
-Here we learn something important: this class or interface is from a different package (Module) named `numbers.core`.  Namely, our target methods in class `Interval` **depend on** a class not included in `geometry.euclidean`.  Such **dependencies** often arise with External Libraries, causing you incorporate additional .jar files.
+Here we learn something important: this class or interface is from a different package (Module) named `numbers.core`.  Namely, our target methods in class `Interval` **depend on** a class not included in `geometry.euclidean`.  Such **dependencies** may arise with External Libraries, forcing you to incorporate additional .jar files.
 
 We don't have that .jar file, so look at the [Apache Components list](https://commons.apache.org/components.html), click [Numbers](https://commons.apache.org/proper/commons-numbers/), then [Downloads](https://commons.apache.org/proper/commons-numbers/download_numbers.cgi) to get [commons-numbers-1.0-bin.zip](https://dlcdn.apache.org//commons/numbers/binaries/commons-numbers-1.0-bin.zip).  Unzip to find 33 .jar files, including `numbers.core` -- good!
 
