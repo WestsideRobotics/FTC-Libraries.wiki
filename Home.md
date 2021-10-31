@@ -112,9 +112,9 @@ See further below for examples of these 3 scenarios.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-## Blocks User Training and Documentation
+## User Training & Documentation
 
-For Step 3B or Step 3C, your Blocks users must be taught how to use the new myBlocks or the new pass-through Blocks.  That's **your job**, as the Java developer who created this feature.
+For Step 3B or Step 3C, your **Blocks users** must be taught how to use the new myBlocks or the new pass-through Blocks.  That's **your job**, as the Java developer who created this feature.
 
 Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for variables), clear tooltips and detailed comments.  The comments appear in a text box that expands after clicking the blue question-mark icon on that Block.  Tell your users it's there.
 
@@ -122,6 +122,20 @@ Start with good documentation.  For myBlocks, use the existing tools to make hel
 <br><i><b>myBlock documented using comment, tooltip and input labels</b></i><p>
 
 Meet with your team's Blocks programmer(s) to explain the new features.  Consider writing a short description, for their future reference.  Encourage users to give you feedback, to improve your code.  Congratulations, you are now a Java developer!
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+## Benefits
+
+Obviously this External Libraries feature provides advanced functions previously available only to Android Studio teams.
+
+Secondly, more of your team members can continue programming the robot in Blocks.  Meanwhile other students (like you), if they want to, can advance their Java skills and still contribute to the team's actual robot programming.
+
+Often, FTC teams have one student who has moved far ahead with their Java skills, and becomes the team programmer -- the _**only**_ programmer.  Then nobody else has the chance to learn and contribute basic programming.
+
+This feature can allow a new arrangement: "nobody is left out, and nobody is held back".
+
+As a third benefit, FTC judges love to hear about Outreach.  For example your team could develop useful Blocks for beginner teams.  Or, you share ideas and tips with other advanced teams who are doing the same kind of development.  And, you are encouraged to communicate with library developers.  This is a good opportunity for real-world interaction with specialists: sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
@@ -205,7 +219,7 @@ Here are three other "homemade" libraries, all **annotated**.  Feel free to expe
 
 =============
 
-## Example 3 - Real-world Libraries
+## Example 3 - Real-world libraries
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
@@ -238,7 +252,7 @@ We can see the .jar files are organized into 5 categories, or [Project Modules](
 
 We assume or guess that the .jar files of interest are the basic Module .jar files, not the javadoc.jar and sources.jar that accompany each Module.
 
-But which one(s) should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under Euclidean, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html).
+But which one of the five should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under the Euclidean heading, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html).
 
 <p align="center">[[/images/700-Javadoc-Euclidean.png|Javadoc Euclidean]]
 <br><i><b>Javadoc showing Euclidean library, with class Interval listed at left</b></i><p>
@@ -252,18 +266,22 @@ This page shows the full classpath as `org.apache.commons.geometry.euclidean.one
 
 We see our target, the yellow-circled method `Interval.contains()`.  It's not `static`, so we will need to instantiate class `Interval`.  In the website example, that was the object `closed`.
 
-We also see the yellow-circled method `Interval.of()`, with its third parameter of type `Precision.DoubleEquivalence`.  Clicking that type's link displays this page:
+Also see the yellow-circled method `Interval.of()`, with its third parameter of type `Precision.DoubleEquivalence`.  Clicking that type's link displays this page:
 
 <p align="center">[[/images/740-Javadoc-DoubleEquivalence.png|Javadoc DoubleEquivalence]]
 <br><i><b>Javadoc showing Precision.DoubleEquivalence interface</b></i><p>
 
-Here we learn something important: this class or interface is from the package (Module) named `numbers.core`.  We don't have that .jar file, so we look at the [Apache Components list](https://commons.apache.org/components.html), click [Numbers](https://commons.apache.org/proper/commons-numbers/), then [Downloads](https://commons.apache.org/proper/commons-numbers/download_numbers.cgi) to get [commons-numbers-1.0-bin.zip](https://dlcdn.apache.org//commons/numbers/binaries/commons-numbers-1.0-bin.zip).  Unzip to find 33 .jar files, including `numbers.core`.
+Here we learn something important: this class or interface is from a different package (Module) named `numbers.core`.  Namely, our target methods in class `Interval` **depend on** a class not included in `geometry.euclidean`.  Such **dependencies** often arise with External Libraries, causing you incorporate additional .jar files.
 
-We can also see the OBJ `import` classpath will be `org.apache.commons.numbers.core.Precision`.  And, this page explains the purpose of specifying precision.
+We don't have that .jar file, so look at the [Apache Components list](https://commons.apache.org/components.html), click [Numbers](https://commons.apache.org/proper/commons-numbers/), then [Downloads](https://commons.apache.org/proper/commons-numbers/download_numbers.cgi) to get [commons-numbers-1.0-bin.zip](https://dlcdn.apache.org//commons/numbers/binaries/commons-numbers-1.0-bin.zip).  Unzip to find 33 .jar files, including `numbers.core` -- good!
+
+We can also see the OBJ `import` classpath will be `org.apache.commons.numbers.core.Precision`.
+
+And, this page explains the purpose of specifying precision.  Example: for the interval 3.0 to 4.0, `contains(4.001)` returns `true` if precision is set to 0.01.
 
 So far, it seems we can reach our goal by uploading these files in OnBot Java:
 
-- commons-geometry-euclidean-1.0.jar (to access `Interval` class)
+- commons-geometry-euclidean-1.0.jar (to access methods of `Interval` class)
 - commons-numbers-core-1.0.jar (to access `Precision.DoubleEquivalence`)
 
 Run that code, get an error, also needs:
@@ -287,21 +305,6 @@ https://commons.apache.org/proper/commons-math/userguide/stat.html#a1.3_Frequenc
 https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/commons/math3/stat/Frequency.html
 
 ===============
-
-## Benefits
-
-Obviously this External Libraries feature provides advanced functions previously available only to Android Studio teams.
-
-Secondly, more of your team members can continue programming the robot in Blocks.  Meanwhile other students (like you), if they want to, can advance their Java skills and still contribute to the team's actual robot programming.
-
-Often, FTC teams have one student who has moved far ahead with their Java skills, and becomes the team programmer -- the _**only**_ programmer.  Then nobody else has the chance to learn and contribute basic programming.
-
-This feature can allow a new arrangement: "nobody is left out, and nobody is held back".
-
-As a third benefit, FTC judges love to hear about Outreach.  For example your team could develop useful Blocks for beginner teams.  Or, you share ideas and tips with other advanced teams who are doing the same kind of development.  And, you are encouraged to communicate with library developers.  This is a good opportunity for real-world interaction with specialists: sharing your needs, and receiving expert guidance.  Scientists, engineers, doctors, entrepreneurs -- nobody needs to reinvent the wheel. Professional life is built on these interactions.
-
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
-
 ## Advanced
 
 Here are some technical details that might apply to very advanced use of the External Libraries feature.  Most teams won't use these items, not covered in this basic tutorial.
