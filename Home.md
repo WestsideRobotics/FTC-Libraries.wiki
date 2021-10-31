@@ -4,13 +4,13 @@
 
 <br>
 
-v01 dated 10/27/2021
+DRAFT v01 dated 10/30/2021
 
 ## Intro
 
-FTC Blocks and OnBot Java programmers can now use external libraries, starting with SDK 7.0 released for the Freight Frenzy season.  This capability already existed for FTC programmers using Android Studio.
+FTC Blocks and OnBot Java programmers can use external libraries, starting with SDK 7.0 released for the Freight Frenzy season.  This capability previously existed for FTC programmers using Android Studio.
 
-An external library is a collection of specialized software ready for public use, and typically available from a website or repository, called a 'repo'.  You don't need to know its inner workings, just what it does and how to use it.  This tutorial shows how to incorporate a library's features into your FTC OpModes, and provides some simple examples.
+An external library is a collection of specialized software ready for public use, and typically available from a website or repository, called a 'repo'.  You don't need to know its inner workings, just what it does and how to use it.  This tutorial shows how to incorporate a library's features into your FTC OpModes, and provides simple examples.
 
 Many thanks to [Liz Looney](https://github.com/lizlooney) who developed this capability, along with myBlocks and many other useful features of FTC software.
 
@@ -60,7 +60,7 @@ In OnBot Java (OBJ) click the **upload icon**, normally used to upload a regular
 <p align="center">[[/images/380-upload-icon.png|Upload icon]]
 <br><i><b>Upload icon in OnBot Java</b></i><p>
 
-Instead of a java file, select the .jar or .aar library file to upload from the laptop.
+Instead of a Java file, select the .jar or .aar library file to upload from the laptop.
 
 OnBot Java will recognize that it's an archive file, and will automatically create a folder called `ExternalLibraries`.  This folder will appear above the `teamcode` folder. 
 
@@ -108,7 +108,7 @@ When you have that file with its annotations, upload it in OnBot Java, and click
 
 It doesn't matter which Java file (if any) is currently open in OBJ; no such file is needed for this feature.  Those library-annotated "pass-through" methods will automatically appear in the Blocks toolbox (menu), with the method's actual inputs and outputs.
 
-See further below for examples of these 3 steps.
+See further below for examples of these 3 scenarios.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
@@ -188,7 +188,7 @@ This library **is annotated** specifically for FTC use, as described above.  Its
 <p align="center">[[/images/510-Integer-Math-Blocks.png|Integer Math Blocks]]
 <br><i><b>Pass-through methods from the Integer Math annotated library</b></i><p>
 
-You **could** also use these methods in OnBot Java, including to create a myBlock.  For example, perhaps you want to also provide a custom version of a pass-through method.  But you don't need **any** OnBot Java file to support this library or its methods; that's done automatically by OnBot Java when it processes the library at upload.
+You **could** also use these methods in OnBot Java, including to create a myBlock.  For example, perhaps you want to also provide a custom version of a pass-through method.  But you **don't need** an OnBot Java file to support this library or its methods; that's done automatically by OnBot Java when it processes the library at upload.
 
 What if you have an FTC-annotated library, and don't want **any** of its methods to appear as a Blocks pass-through?  Just `Build Everything`, then delete the .jar file.
 
@@ -204,6 +204,75 @@ Here are three other "homemade" libraries, all **annotated**.  Feel free to expe
 
 
 =============
+
+## Example 3 - Real-world Libraries
+
+External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
+
+Let's start with some simple examples that don't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
+
+[Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Browsing there, let's pick a math topic at random... geometry!  Who doesn't like geometry?
+
+Browsing further, from [here](https://commons.apache.org/proper/commons-geometry/), we arrive [here](https://commons.apache.org/proper/commons-geometry/userguide/index.html#euclidean).  The first Example seems straightforward, circled in green.
+
+<p align="center">[[/images/680-Euclidean-Examples.png|Euclidean Examples]]
+<br><i><b>Simple example, method named `contains()`</b></i><p>
+
+The green circled method `Interval.contains()` returns a Boolean (true or false) indicating whether a value is contained inside a range.  Simple, right?  Let's focus on that method as our testing goal.
+
+Two things, circled in yellow above, must be done before using `contains()`.
+
+- The range must be pre-defined using a method `Interval.of()`, which takes three parameters: range low limit, range high limit, and `precision`.
+- We must specify `precision`, which (we will soon learn) evaluates edge cases near the range limits; computers sometimes convert the number "3" into, say, 2.9999999 or 3.0000001.
+
+Having selected our goal, we must now find the relevant .jar or .aar file.  Clicking the Downloads link brings us [here](https://commons.apache.org/proper/commons-geometry/download_geometry.cgi).  We want Binaries, not Source.  _"Binary releases contain computer readable version of the application, meaning it is compiled. Source releases contain human readable version of the application, meaning it has to be compiled before it can be used."_
+
+There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip(https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing the full documentation on this geometry library, the offline version of the website content.
+
+We can see the .jar files are organized into 5 categories, or [Project Modules](https://commons.apache.org/proper/commons-geometry/modules.html):
+- Geometry Core
+- Geometry Euclidean
+- Geometry Spherical
+- Geometry IO Core
+- Geometry IO Euclidean
+
+We assume or guess that the .jar files of interest are the basic Module .jar files, not the javadoc.jar and sources.jar that accompany each Module.
+
+But which one(s) should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under Euclidean, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html)
+
+<p align="center">[[/images/700-Javadoc-Euclidean.png|Javadoc Euclidean]]
+<br><i><b>Javadoc showing Euclidean library, with class Interval listed at left</b></i><p>
+
+In the All Classes list at the left side, click on `Interval`.
+
+<p align="center">[[/images/710-Javadoc-Interval.png|Javadoc Interval]]
+<br><i><b>Javadoc showing Interval class, with methods contains() and of()</b></i><p>
+
+This page shows the full classpath as org.apache.commons.geometry.euclidean.oned.interval.  We'll need that classpath later in OBJ.  This also confirms that we should upload the "euclidean" .jar file.
+
+We see our target, the yellow-circled method `Interval.contains()`.
+
+We also see the yellow-circled method `Interval.of()`, with its third parameter of type `Precision.DoubleEquivalence`.  Clicking that type's link displays this page:
+
+<p align="center">[[/images/740-Javadoc-Equivalence.png|Javadoc Equivalence]]
+<br><i><b>Javadoc showing Precision.DoubleEquivalence interface</b></i><p>
+
+Here we learn something important: this class or interface is from the package (Module) named `numbers.core`.  We do have that .jar file.
+
+Conclusion so far: uploading these files should allow an OpMode to use `Interval.contains()`:
+
+- commons-geometry-euclidean-1.0.jar (to access `Interval` class)
+- commons_numbers_core_1_0.jar (to access `Precision.DoubleEquivalence`)
+
+Run that code, get an error, needs 
+
+- commons-geometry-core-1.0.jar 
+
+We now see the blurb about "core" modules.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+==================
 
 https://jar-download.com/artifacts/org.apache.commons/commons-math3
 
