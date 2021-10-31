@@ -227,7 +227,7 @@ Two things, circled in yellow above, must be done before using `contains()`.
 
 Having selected our goal, we must now find the relevant .jar or .aar file.  Clicking the Downloads link brings us [here](https://commons.apache.org/proper/commons-geometry/download_geometry.cgi).  We want Binaries, not Source.  _"Binary releases contain computer readable version of the application, meaning it is compiled. Source releases contain human readable version of the application, meaning it has to be compiled before it can be used."_
 
-There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip(https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing the full documentation on this geometry library, the offline version of the website content.
+There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip](https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing the full documentation on this geometry library, the offline version of the website content.
 
 We can see the .jar files are organized into 5 categories, or [Project Modules](https://commons.apache.org/proper/commons-geometry/modules.html):
 - Geometry Core
@@ -238,7 +238,7 @@ We can see the .jar files are organized into 5 categories, or [Project Modules](
 
 We assume or guess that the .jar files of interest are the basic Module .jar files, not the javadoc.jar and sources.jar that accompany each Module.
 
-But which one(s) should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under Euclidean, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html)
+But which one(s) should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under Euclidean, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html).
 
 <p align="center">[[/images/700-Javadoc-Euclidean.png|Javadoc Euclidean]]
 <br><i><b>Javadoc showing Euclidean library, with class Interval listed at left</b></i><p>
@@ -248,23 +248,25 @@ In the All Classes list at the left side, click on `Interval`.
 <p align="center">[[/images/710-Javadoc-Interval.png|Javadoc Interval]]
 <br><i><b>Javadoc showing Interval class, with methods contains() and of()</b></i><p>
 
-This page shows the full classpath as org.apache.commons.geometry.euclidean.oned.interval.  We'll need that classpath later in OBJ.  This also confirms that we should upload the "euclidean" .jar file.
+This page shows the full classpath as `org.apache.commons.geometry.euclidean.oned.interval`.  We'll need that classpath later in OBJ, for the `import` statement.  This also suggests we should upload the `geometry.euclidean` .jar file.
 
-We see our target, the yellow-circled method `Interval.contains()`.
+We see our target, the yellow-circled method `Interval.contains()`.  It's not `static`, so we will need to instantiate class `Interval`.  In the website example, that was the object `closed`.
 
 We also see the yellow-circled method `Interval.of()`, with its third parameter of type `Precision.DoubleEquivalence`.  Clicking that type's link displays this page:
 
-<p align="center">[[/images/740-Javadoc-Equivalence.png|Javadoc Equivalence]]
+<p align="center">[[/images/740-Javadoc-DoubleEquivalence.png|Javadoc DoubleEquivalence]]
 <br><i><b>Javadoc showing Precision.DoubleEquivalence interface</b></i><p>
 
-Here we learn something important: this class or interface is from the package (Module) named `numbers.core`.  We do have that .jar file.
+Here we learn something important: this class or interface is from the package (Module) named `numbers.core`.  We don't have that .jar file, so we look at the [Apache Components list](https://commons.apache.org/components.html), click [Numbers](https://commons.apache.org/proper/commons-numbers/), then [Downloads](https://commons.apache.org/proper/commons-numbers/download_numbers.cgi) to get [commons-numbers-1.0-bin.zip](https://dlcdn.apache.org//commons/numbers/binaries/commons-numbers-1.0-bin.zip).  Unzip to find 33 .jar files, including `numbers.core`.
 
-Conclusion so far: uploading these files should allow an OpMode to use `Interval.contains()`:
+We can also see the OBJ `import` classpath will be `org.apache.commons.numbers.core.Precision`.  And, this page explains the purpose of specifying precision.
+
+So far, it seems we can reach our goal by uploading these files in OnBot Java:
 
 - commons-geometry-euclidean-1.0.jar (to access `Interval` class)
-- commons_numbers_core_1_0.jar (to access `Precision.DoubleEquivalence`)
+- commons-numbers-core-1.0.jar (to access `Precision.DoubleEquivalence`)
 
-Run that code, get an error, needs 
+Run that code, get an error, also needs:
 
 - commons-geometry-core-1.0.jar 
 
