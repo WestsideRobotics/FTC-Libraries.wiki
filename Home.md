@@ -209,9 +209,9 @@ Here are three other "homemade" libraries, all **annotated**.  Feel free to expe
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
-Let's start with some simple examples that don't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
+Let's begin by seeking a simple example that doesn't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
 
-[Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Browsing there, let's pick a math topic at random... geometry!  Who doesn't like geometry?
+[Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Browsing there, let's pick a math topic at random... **geometry**!  Who doesn't like geometry?
 
 Browsing further, from [here](https://commons.apache.org/proper/commons-geometry/), we arrive [here](https://commons.apache.org/proper/commons-geometry/userguide/index.html#euclidean).  The first Example seems straightforward, circled in green.
 
