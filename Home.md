@@ -210,7 +210,7 @@ Now let's try another "homemade" library that **does** already contain the FTC a
 
 This library contains a class name ```com.example.google.ftc.MoreMath```, with public methods ```sum```, ```min```, ```max``` and ```average```.  Each accepts two numbers and provides a numeric result.
 
-This library **is annotated** specifically for FTC use, as described above.  Its 4 "pass-through" methods will automatically appear as Blocks:
+This library **is annotated** specifically for FTC use, as described above.  After you upload the .aar file and `Build Everything`, its 4 "pass-through" methods will automatically appear as Blocks:
 
 <p align="center">[[/images/510-MoreMath-Blocks.png|MoreMath Blocks]]
 <br><i><b>Pass-through methods from class MoreMath in annotated library Arithmetic For Blocks</b></i><p>
@@ -227,99 +227,27 @@ Here are two other "homemade" libraries, both **annotated**.  Feel free to exper
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-=============
-
 ## Example 3 - Real-world libraries
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
-Ideally, the library's .jar or .aar file encompasses all the classes you'll need.  A good example is EasyOpenCV, designed and ready for FTC use.  See the simple instructions [here](https://github.com/OpenFTC/EasyOpenCV#installation-instructions-onbotjava).
+Ideally, the library's .jar or .aar file encompasses all the classes you'll need.  A good example is **EasyOpenCV**, designed and ready for FTC use.  See the simple instructions [here](https://github.com/OpenFTC/EasyOpenCV#installation-instructions-onbotjava).
 
-General, non-FTC libraries might involve a longer journey.  Let's begin by seeking a simple example that doesn't require interfaces to robot hardware or vision processing.  Math libraries are a good place to start.  
+General, non-FTC libraries might involve a longer journey.  For example, [Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Complications can arise even when choosing a simple math-only library.
 
-[Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Browsing there, let's pick a math topic at random... **geometry**!  Who doesn't like geometry?
+Apache libraries are organized into Modules, typically each with its own .jar file.  It may not be sufficient to upload only the .jar file containing the class and methods you want to use.
 
-Browsing further, from [here](https://commons.apache.org/proper/commons-geometry/), we arrive [here](https://commons.apache.org/proper/commons-geometry/userguide/index.html#euclidean).  The first Example seems straightforward, circled in green.
+If the library code refers to a class **not contained** in that .jar file, OnBot Java's auto-complete feature may eventually throw a 'class not found' exception, causing the RC app to crash.  The exception triggered by this 'hidden dependency' may occur within minutes or hours, whenever OBJ encounters the 'missing' class -- even if your OpMode does not directly or indirectly use that class.  After that point, the RC app will not operate.  It can operate again only by manually deleting the .jar file and its associated folder, directly on the RC device.
 
-<p align="center">[[/images/680-Euclidean-Examples.png|Euclidean Examples]]
-<br><i><b>Simple example, method named `contains()`</b></i><p>
+Starting over, you can find and upload the .jar file containing the 'missing' class.  But that may expose further dependencies, requiring more .jar files.
 
-The green circled method `Interval.contains()` returns a Boolean (true or false) indicating whether a value is contained inside a range.  Simple, right?  Let's focus on that method as our testing goal.
-
-Two things, circled in yellow above, must be done before using `contains()`.
-
-- The range must be pre-defined using a method `Interval.of()`, which takes three parameters: range low limit, range high limit, and `precision`.
-- We must specify `precision`, which (we will soon learn) evaluates edge cases near the range limits; computers sometimes convert the number "4" into, say, 3.9999999 or 4.0000001.
-
-Having selected our goal, we must now find the relevant .jar or .aar file.  Clicking the Downloads link brings us [here](https://commons.apache.org/proper/commons-geometry/download_geometry.cgi).  We want Binaries, not Source.
-
-There are no .jar or .aar files listed here, but anyway we download [commons-geometry-1.0-bin.zip](https://dlcdn.apache.org//commons/geometry/binaries/commons-geometry-1.0-bin.zip).  Right-click the zip file, choose "Extract All..." (or equivalent on your computer).  We see that the zip file contains not just one, but **15 .jar files**!  There's also a "docs" folder containing this library's documentation, the offline version of the website content.
-
-The .jar files are organized into 5 categories, or [Project Modules](https://commons.apache.org/proper/commons-geometry/modules.html):
-- Geometry Core
-- Geometry Euclidean
-- Geometry Spherical
-- Geometry IO Core
-- Geometry IO Euclidean
-
-We assume or guess that the .jar files of interest are the basic Module .jar files, not the javadoc.jar and sources.jar that accompany each Module.
-
-But which one of the five should be uploaded to OnBot Java?  For better understanding, let's review the documentation in more detail.  Our target method was found under the Euclidean heading, so click the Module called [Euclidean](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/index.html), then [Javadoc](https://commons.apache.org/proper/commons-geometry/commons-geometry-euclidean/javadocs/api-1.0/index.html).
-
-<p align="center">[[/images/700-Javadoc-Euclidean.png|Javadoc Euclidean]]
-<br><i><b>Javadoc showing Euclidean library, with class Interval listed at left</b></i><p>
-
-In the All Classes list at the left side, click on `Interval`.
-
-<p align="center">[[/images/710-Javadoc-Interval.png|Javadoc Interval]]
-<br><i><b>Javadoc showing Interval class, with methods contains() and of()</b></i><p>
-
-This page shows the full classpath as `org.apache.commons.geometry.euclidean.oned.interval`.  We'll need that classpath later in OBJ, for the `import` statement.  This also suggests we should upload the `geometry.euclidean` .jar file.
-
-We see our target, the yellow-circled method `Interval.contains()`.  It's not `static`, so we will need to instantiate class `Interval`.  In the website example, that was the object `closed`.
-
-Also see the yellow-circled method `Interval.of()`, with its third parameter of type `Precision.DoubleEquivalence`.  Clicking that type's link displays this page:
-
-<p align="center">[[/images/740-Javadoc-DoubleEquivalence.png|Javadoc DoubleEquivalence]]
-<br><i><b>Javadoc showing Precision.DoubleEquivalence interface</b></i><p>
-
-Here we learn something important: this class or interface is from a different package (Module) named `numbers.core`.  Namely, our target methods in class `Interval` **depend on** a class not included in `geometry.euclidean`.  Such **dependencies** may arise with External Libraries, forcing you to incorporate additional .jar files.
-
-We don't have that .jar file, so look at the [Apache Components list](https://commons.apache.org/components.html), click [Numbers](https://commons.apache.org/proper/commons-numbers/), then [Downloads](https://commons.apache.org/proper/commons-numbers/download_numbers.cgi) to get [commons-numbers-1.0-bin.zip](https://dlcdn.apache.org//commons/numbers/binaries/commons-numbers-1.0-bin.zip).  Unzip to find 33 .jar files, including `numbers.core` -- good!
-
-We can also see the OBJ `import` classpath will be `org.apache.commons.numbers.core.Precision`.
-
-And, this page explains the purpose of specifying precision.  Example: for the interval 3.0 to 4.0, `contains(4.001)` returns `true` if precision is set to 0.01.
-
-So far, it seems we can reach our goal by uploading these files in OnBot Java:
-
-- commons-geometry-euclidean-1.0.jar (to access methods of `Interval` class)
-- commons-numbers-core-1.0.jar (to access `Precision.DoubleEquivalence`)
-
-Run that code, get an error, also needs:
-
-- commons-geometry-core-1.0.jar 
-
-We now see the blurb about "core" modules.
+So, be prepared for this and other challenges that may arise.  Again, it's helpful to communicate with the library developer where possible.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-==================
-
-https://jar-download.com/artifacts/org.apache.commons/commons-math3
-
-https://javadoc.io/doc/org.apache.commons/commons-math3/latest/index.html
-
-https://stackoverflow.com/questions/30883702/guidance-needed-on-using-apache-commons-math
-
-https://commons.apache.org/proper/commons-math/userguide/stat.html#a1.3_Frequency_distributions
-
-https://javadoc.io/doc/org.apache.commons/commons-math3/latest/org/apache/commons/math3/stat/Frequency.html
-
-===============
 ## Advanced
 
-Here are some technical details that might apply to very advanced use of the External Libraries feature.  Most teams won't use these items, not covered in this basic tutorial.
+Here are some technical details that might apply to very advanced use of the External Libraries feature.  These are not covered in this basic tutorial.
 
 - .aar files with assets are not supported
 - External libraries can include .so files for native code
@@ -342,9 +270,9 @@ org.firstinspires.ftc.ftccommon.external.OnDestroy
 org.firstinspires.ftc.ftccommon.external.WebHandlerRegistrar
 ```
 
-=========
-
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+=============
 
 <i>Questions, comments and corrections to westsiderobotics@verizon.net</i>
 
