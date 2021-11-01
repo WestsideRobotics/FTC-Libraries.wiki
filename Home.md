@@ -4,7 +4,7 @@
 
 <br>
 
-DRAFT v01 dated 10/30/2021
+DRAFT v01 dated 10/31/2021
 
 ## Intro
 
@@ -143,27 +143,30 @@ As a third benefit, FTC judges love to hear about Outreach.  For example your te
 
 ## Example 1 - non-annotated library
 
-The first example uses a very basic "homemade" library called OBJ Math Functions.  To get your own copy, click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/ObjMathFunctions.jar).
+The first example uses a very basic "homemade" library called Geometry For OBJ.  To get your own copy, click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/GeometryForObj.jar).
 
 As with any current real-world library, this one is **not annotated** for FTC use.  You can use it in OnBot Java only (Step 3A), **or** you can create a myBlock (Step 3B) to share its capabilities with Blocks programmers.  Lacking annotations, this library does not provide direct "pass-through" methods (Step 3C) to Blocks.
 
-This library contains a class called ```com.google.ftc.software.obj.MoreMath```, with methods ```sum```, ```min```, ```max```, ```average```, and ```hypot```.  You can easily guess that these methods accept 2 numeric inputs, and provide 1 numeric output.
+This library contains a class called ```com.example.google.ftc.Geometry```, with three methods:
+- ```circleCircumference()``` accepts radius, returns circumference
+- ```circleArea()``` accepts radius, returns area
+- ```hypot()``` accepts 2 lengths, returns hypotenuse of right triangle
 
-Under **Step 3A**, you would use, for example, the ```average``` method for your own OnBot Java programming, not providing it to Blocks.
+Under **Step 3A**, you would use, for example, the ```hypot()``` method for your own OnBot Java programming, not providing it to Blocks.
 
 Add this to your list of import statements:
 ```java
-import com.google.ftc.software.obj.MoreMath;
+import com.example.google.ftc.Geometry;
 ```
 
 Then simply use the method in your Java code:
 ```java
-double A = 5.0;
-double B = 7.0;
-double myAverage = MoreMath.average(A, B);
+double A = 3.0;
+double B = 4.0;
+double myHypotenuse = Geometry.hypot(A, B);
 ```
 
-Under **Step 3B**, let's create your own custom Block called "myAverage".  _This is just an exercise; regular FTC Blocks can easily average two numbers._
+Under **Step 3B**, let's create your own custom Block called "myHypotenuse".  _This is just an exercise; regular FTC Blocks could easily calculate this value._
 
 First, extend the class:
 ```java
@@ -173,23 +176,24 @@ public class librariesExample extends BlocksOpModeCompanion {
 The myBlock method might read:
 ```java
 @ExportToBlocks (
-    comment = "This myBlock returns the average of 2 numeric values.",
-    tooltip = "average 2 inputs",
-    parameterLabels = {"value 1", "value 2"}
+    comment = "This myBlock returns the hypotenuse (longest side) of the right triangle" +
+              " with legs whose lengths are specified by the two given numbers.",
+    tooltip = "calculate hypotenuse of 2 sides",
+    parameterLabels = {"side a", "side b"}
 )
-public static double myAverage(double input1, double input2) {
-    return MoreMath.average(input1, input2);
+public static double myHypotenuse(double a, double b) {
+    return Geometry.hypot(a, b);
 }
 ```
 
 This myBlock contains only the library method and uses the same inputs and output, an example of a 'wrapper method'.
 
-Note that myAverage is a ```static``` method, required for all myBlock methods.  Also note that parameter labels are allowed to be different than the actual method parameters.  Learn more about myBlocks [here](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
+Note that myHypotenuse() is a ```static``` method, required for all myBlock methods.  Also note that parameter labels are allowed to be different than the actual method parameters.  Learn more about myBlocks [here](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
 Here is the myBlock that will appear in the Blocks toolbox (menu):
 
-<p align="center">[[/images/460-myAverage-myBlock.png|myAverage myBlock]]
-<br><i><b>myBlock using library method MoreMath.average</b></i><p>
+<p align="center">[[/images/460-myHypotenuse-myBlock.png|myHypotenuse myBlock]]
+<br><i><b>myBlock using library method Geometry.hypot()</b></i><p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
