@@ -4,7 +4,7 @@
 
 <br>
 
-DRAFT v01 dated 10/31/2021
+DRAFT v01 dated 11/1/2021
 
 ## Intro
 
@@ -102,11 +102,11 @@ For more info, see the separate myBlock tutorial [here](https://github.com/Wests
 
 Instead you must ask the **library developer** to add two FTC annotations, then provide you a fresh .jar or .aar file.  The changes are:
 
- - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportClassToBlocks``` before the library class declaration.
+ - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportClassToBlocks``` directly before the library class declaration.
 
- - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportToBlocks``` before each library method to be exposed (shared or passed through to Blocks).
+ - Place the annotation ```@org.firstinspires.ftc.robotcore.external.ExportToBlocks``` directly before each library method to be exposed (shared or passed through to Blocks).
 
-When you have that file with its annotations, upload it in OnBot Java, and click `Build Everything`.  That's it!
+When you have that archive file with its annotations, upload it in OnBot Java, and click `Build Everything`.  That's it!
 
 It doesn't matter which Java file (if any) is currently open in OBJ; no such file is needed for this feature.  Those library-annotated "pass-through" methods will automatically appear in the Blocks toolbox (menu), with the method's actual inputs and outputs.
 
@@ -206,29 +206,26 @@ On your own, you can try this with the two remaining methods.  Use myBlocks to s
 
 ## Example 2 - FTC-annotated library
 
-Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Integer Math; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JniMathFunctions.aar).
+Now let's try another "homemade" library that **does** already contain the FTC annotations.  This one is called Arithmetic For Blocks; click the Download button [here](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/ArithmeticForBlocks.aar).
 
-This library contains a class name ```com.google.ftc.software.jni.IntegerMath```, with public methods ```add```, ```subtract```, ```multiply``` and ```divide```.
+This library contains a class name ```com.example.google.ftc.MoreMath```, with public methods ```sum```, ```min```, ```max``` and ```average```.  Each accepts two numbers and provides a numeric result.
 
 This library **is annotated** specifically for FTC use, as described above.  Its 4 "pass-through" methods will automatically appear as Blocks:
 
-<p align="center">[[/images/510-Integer-Math-Blocks.png|Integer Math Blocks]]
-<br><i><b>Pass-through methods from the Integer Math annotated library</b></i><p>
+<p align="center">[[/images/510-MoreMath-Blocks.png|MoreMath Blocks]]
+<br><i><b>Pass-through methods from class MoreMath in annotated library Arithmetic For Blocks</b></i><p>
 
 You **could** also use these methods in OnBot Java, including to create a myBlock.  For example, perhaps you want to also provide a custom version of a pass-through method.  But you **don't need** an OnBot Java file to support this library or its methods; that's done automatically by OnBot Java when it processes the library at upload.
 
-What if you have an FTC-annotated library, and don't want **any** of its methods to appear as a Blocks pass-through?  Just `Build Everything`, then delete the .jar file.
+What if you have an FTC-annotated library, and don't want **any** of its methods to appear as a Blocks pass-through?  Just `Build Everything`, then delete the .jar or .aar file.
 
-Here are three other "homemade" libraries, all **annotated**.  Feel free to experiment with these.
+Here are two other "homemade" libraries, both **annotated**.  Feel free to experiment with these.
 
-- [JavaMathFunctions.jar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JavaMathFunctions.jar) contains a class name ```com.google.ftc.software.java.MoreMath```, with public methods ```average```, ```min```, ```max```, ```sum```, and ```hypot``` (for hypotenuse or radius of X and y values).
+- [JniExample.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JniExample.aar) contains a class name ```com.example.google.ftc.IntegerMath```, with methods for simple arithmetic operations, implemented in native C++ code.  Its public methods are ```add```, ```subtract```, ```multiply```, and ```divide```.  Each accepts two integers and provides an integer result.
 
-- [RevPotentiometer.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/RevPotentiometer.aar) contains a class named ```com.google.ftc.hardware.rev.RevPotentiometer```, which is a hardware device class for the [REV Potentiometer](https://www.revrobotics.com/rev-31-1155/). After the .aar file has been uploaded, configure your robot's Analog Input Devices and choose `REV Potentiometer`. It has a public method named ```getRotation```.
-
-- [SillyRevTouchSensor.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/SillyRevTouchSensor.aar) contains a class named ```com.google.ftc.hardware.sillyrev.SillyRevTouchSensor```, which is a hardware device class for the [REV Touch Sensor](https://www.revrobotics.com/rev-31-1425/). After the .aar file has been uploaded, configure your robot's Digital Devices and choose `Silly REV Touch Sensor`. It has a public method named ```isPressed```.
+- [RevPotentiometer.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/RevPotentiometer.aar) contains a class named ```com.example.google.ftc.RevPotentiometer```, which is a hardware device class for the [REV Potentiometer](https://www.revrobotics.com/rev-31-1155/).  It uses `AnalogSensorType` and `DeviceProperties` annotations to make this sensor appear in the "Configure Robot" menu of the FTC RC app or paired DS app. After the .aar file has been uploaded (and `Build Everything`), configure your robot's Analog Input Devices and choose `REV Potentiometer`. It has a public method ```getRotation``` with parameter of type AngleUnit.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
-
 
 =============
 
