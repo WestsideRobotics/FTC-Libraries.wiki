@@ -168,7 +168,9 @@ double myHypotenuse = Geometry.hypot(A, B);
 
 Under **Step 3B**, let's create your own custom Block called "myHypotenuse".  _This is just an exercise; regular FTC Blocks could easily calculate this value._
 
-First, extend the class:
+You will still need the ```import``` statement, same as above in Step 3A.
+
+Then, extend the main class:
 ```java
 public class librariesExample extends BlocksOpModeCompanion {
 ```
@@ -194,6 +196,11 @@ Here is the myBlock that will appear in the Blocks toolbox (menu):
 
 <p align="center">[[/images/460-myHypotenuse-myBlock.png|myHypotenuse myBlock]]
 <br><i><b>myBlock using library method Geometry.hypot()</b></i><p>
+
+On your own, you can try this with the two remaining methods.  Use myBlocks to show telemetry output of various input values.
+
+<p align="center">[[/images/470-myBlocks-telemetry.png|myBlocks telemetry]]
+<br><i><b>Telemetry of myBlocks using Geometry library</b></i><p>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
