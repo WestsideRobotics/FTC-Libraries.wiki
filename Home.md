@@ -227,7 +227,7 @@ Here are two other "homemade" libraries, both **annotated**.  Feel free to exper
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
-## Example 3 - Real-world libraries
+## Real-world libraries
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
