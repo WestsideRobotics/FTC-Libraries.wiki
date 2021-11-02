@@ -87,7 +87,7 @@ In **Step 3B** you create a myBlock, which can modify the library method, or not
 
 **Unmodified** means that your myBlock simply calls the library method, using exactly the same inputs and outputs.  This might be called a _wrapper method_.
 
-Or, your myBlock can use the library method as a **utility function**, performing a specific task in or for your larger myBlock method.  In other words, your myBlock **supplements** what the library method can do.
+Or, you can use the library method as a **utility function**, performing a specific task in or for your larger myBlock method.  In other words, your myBlock **supplements** what the library method can do.
 
 Alternatively, the library method might have **more** parameters than your Blocks user needs, so you want a **simpler** interface.  Your OBJ code can satisfy extra parameters without exposing them to the user of your myBlock.
 
@@ -116,7 +116,7 @@ See further below for examples of these 3 scenarios.
 
 ## User Training & Documentation
 
-For Step 3B or Step 3C, your **Blocks users** must be taught how to use the new myBlocks or the new pass-through Blocks.  That's **your job**, as the Java developer who created this feature.
+For Step 3B or Step 3C, your **Blocks users** must be taught how to use the new myBlocks or the new pass-through Blocks.  That's **your job**, as the Java developer who implemented this feature.
 
 Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for input parameters), clear tooltips and detailed comments.  The comments appear in a text box that expands after clicking the blue question-mark icon on that Block.  Tell your users it's there.
 
