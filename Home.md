@@ -25,7 +25,7 @@ It's a simple process with three basic steps.
 
 **Step 1**, find a library with features you want to use, and get its .jar or .aar file.  
 
-**Step 2**, upload that file in OnBot Java
+**Step 2**, upload that file in OnBot Java.
 
 Step 3 has three variations, depending on your planned use of the library.
 
@@ -55,7 +55,7 @@ Then just download that .jar or .aar file to local storage such as your laptop o
 
 Copy the .jar or .aar file to your programming laptop, if the file is not stored there already.
 
-Connect your laptop via Wi-Fi to a Robot Controller device that's running the FTC RC app, version 7.0 or higher.  Open the Chrome browser, and open OnBot Java (see instructions at `Program and Manage`, on the RC phone or its paired Driver Station device).
+Connect your laptop via Wi-Fi to a Robot Controller device that's running the FTC RC app, version 7.0 or higher (see instructions at `Program and Manage`, on the RC phone or its paired Driver Station device).  In the Chrome browser, open OnBot Java.
 
 In OnBot Java (OBJ) click the **upload icon**, normally used to upload a regular Java file to the `teamcode` folder.
 
@@ -118,7 +118,7 @@ See further below for examples of these 3 scenarios.
 
 For Step 3B or Step 3C, your **Blocks users** must be taught how to use the new myBlocks or the new pass-through Blocks.  That's **your job**, as the Java developer who created this feature.
 
-Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for variables), clear tooltips and detailed comments.  The comments appear in a text box that expands after clicking the blue question-mark icon on that Block.  Tell your users it's there.
+Start with good documentation.  For myBlocks, use the existing tools to make helpful labels (for input parameters), clear tooltips and detailed comments.  The comments appear in a text box that expands after clicking the blue question-mark icon on that Block.  Tell your users it's there.
 
 <p align="center">[[/images/450-wiggle-myBlock.png|wiggle servo myBlock]]
 <br><i><b>myBlock documented using comment, tooltip and input labels</b></i><p>
@@ -221,7 +221,7 @@ What if you have an FTC-annotated library, and don't want **any** of its methods
 
 Here are two other "homemade" libraries, both **annotated**.  Feel free to experiment with these.
 
-- [JniExample.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JniExample.aar) contains a class name ```com.example.google.ftc.IntegerMath```, with methods for simple arithmetic operations, implemented in native C++ code.  Its public methods are ```add```, ```subtract```, ```multiply```, and ```divide```.  Each accepts two integers and provides an integer result.
+- [JniExample.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/JniExample.aar) contains a class named ```com.example.google.ftc.IntegerMath```, with methods for simple arithmetic operations, implemented in native C++ code.  Its public methods are ```add```, ```subtract```, ```multiply```, and ```divide```.  Each accepts two integers and provides an integer result.
 
 - [RevPotentiometer.aar](https://github.com/WestsideRobotics/FTC-Libraries/blob/main/Libraries/RevPotentiometer.aar) contains a class named ```com.example.google.ftc.RevPotentiometer```, which is a hardware device class for the [REV Potentiometer](https://www.revrobotics.com/rev-31-1155/).  It uses `AnalogSensorType` and `DeviceProperties` annotations to make this sensor appear in the "Configure Robot" menu of the FTC RC app or paired DS app. After the .aar file has been uploaded (and `Build Everything`), configure your robot's Analog Input Devices and choose `REV Potentiometer`. It has a public method ```getRotation``` with parameter of type AngleUnit.
 
@@ -231,17 +231,19 @@ Here are two other "homemade" libraries, both **annotated**.  Feel free to exper
 
 External Libraries have unique content and structure.  Each may pose special challenges as you try to use it for FTC.  Communication with the library developer will be very helpful, perhaps essential.
 
-Ideally, the library's .jar or .aar file encompasses all the classes you'll need.  A good example is **EasyOpenCV**, designed and ready for FTC use.  See the simple instructions [here](https://github.com/OpenFTC/EasyOpenCV#installation-instructions-onbotjava).
+Ideally, the library's .jar or .aar file encompasses all the classes you'll need, without external dependencies.  A good example is **EasyOpenCV**, designed and ready for FTC use.  See the simple instructions [here](https://github.com/OpenFTC/EasyOpenCV#installation-instructions-onbotjava).
 
 General, non-FTC libraries might involve a longer journey.  For example, [Apache Commons](https://commons.apache.org/) is a vast public repo, basically a library of libraries, focused on the Java programming language.  Complications can arise even when choosing a simple math-only library.
 
-Apache libraries are organized into Modules, typically each with its own .jar file.  It may not be sufficient to upload only the .jar file containing the class and methods you want to use.
+Apache libraries are organized into Modules, typically each with one or more .jar files.  It may not be sufficient to upload only the .jar file that seems to contain the class and methods you want to use.
 
-If the library code refers to a class **not contained** in that .jar file, OnBot Java's auto-complete feature may eventually throw a 'class not found' exception, causing the RC app to crash.  The exception triggered by this 'hidden dependency' may occur within minutes or hours, whenever OBJ encounters the 'missing' class -- even if your OpMode does not directly or indirectly use that class.  After that point, the RC app will not operate.  It can operate again only by manually deleting the .jar file and its associated folder, directly on the RC device.
+If the library code refers to a class **not contained** in that .jar file, OnBot Java's auto-complete feature may eventually throw a 'class not found' exception, causing your RC app to crash.  The exception triggered by this 'hidden dependency' may occur within minutes or hours, whenever OBJ encounters the 'missing' class -- even if your OpMode does not directly or indirectly use that class.  After that point, your RC app will not operate.  It can operate again only by manually deleting the .jar file and its associated folder, directly on the RC device.
 
 Starting over, you can find and upload the .jar file containing the 'missing' class.  But that may expose further dependencies, requiring more .jar files.
 
-So, be prepared for this and other challenges that may arise.  Again, it's helpful to communicate with the library developer where possible.
+Also, be aware that the FTC SDK already contains some common Apache classes.  OnBot Java may detect this duplication, preventing upload of your .jar file.  On the bright side, your desired methods should already be available!
+
+So, be prepared for these and other challenges that may arise.  Again, it's helpful to communicate with the library developer where possible.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
@@ -269,6 +271,15 @@ org.firstinspires.ftc.ftccommon.external.OnCreateMenu
 org.firstinspires.ftc.ftccommon.external.OnDestroy
 org.firstinspires.ftc.ftccommon.external.WebHandlerRegistrar
 ```
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
+
+
+## Summary
+
+FTC Blocks and OnBot Java programmers can benefit and learn from this new capability with external libraries.
+
+You are encouraged to submit other examples and suggestions that worked for you.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Libraries/wiki#external-libraries-in-onbot-java-and-blocks]]</i><p>
 
